@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getSpots } from '../api';
+import { useLotSpots } from '../hooks/useLotSpots';
 
 const STATUS_TEXT = {
     FREE: 'свободно',
@@ -19,31 +18,13 @@ function SpotTile({ spot }) {
 
 function LotPage() {
     const { lotId } = useParams();
-    const [spots, setSpots] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-
-    useEffect(() => {
-        setLoading(true);
-        setError(null);
-
-        getSpots(lotId)
-            .then((data) => {
-                setSpots(data);
-            })
-            .catch((err) => {
-                setError(err.message);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
-    }, [lotId]);
+    const { spots, loading, error } = useLotSpots(lotId);
 
     if (loading) return <p>Загрузка…</p>;
     if (error) return <p>Ошибка: {error}</p>;
 
     return (
-        <div className='page'>
+        <div className="page">
             <Link to="/">← Все парковки</Link>
             <h1>Парковка №{lotId}</h1>
             <div className="spots">
