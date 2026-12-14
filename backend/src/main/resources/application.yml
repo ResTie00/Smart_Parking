@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/parking
+    url: jdbc:postgresql://localhost:5433/parking
     username: parking
     password: parking
   jpa:
