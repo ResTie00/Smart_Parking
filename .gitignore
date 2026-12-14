@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+__pycache__/
+.venv/
+node_modules/
+.env
+data/
+*.mp4
+*.mov
