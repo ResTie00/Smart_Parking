@@ -6,3 +6,6 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+server:
+  tomcat:
+    max-swallow-size: 2MB
