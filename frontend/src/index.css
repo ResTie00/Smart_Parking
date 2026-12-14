@@ -1,0 +1,45 @@
+:root {
+    --free: #1F6FEB;  --free-bg: #E6EFFD;
+    --busy: #C2410C;
+    --unknown: #8A8A86;
+    --text: #1A1A1A;  --muted: #5C5C5C;  --surface: #F4F4F2;
+}
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text); }
+
+.spots {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: 16px;
+}
+.spot {
+    height: 120px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    font-size: 12px;
+    padding: 10px 4px;
+    text-align: center;
+    line-height: 1.2;
+}
+.spot__status { font-size: 11px; }
+.spot__label { font-weight: 700; font-size: 15px; }
+.spot--free     { background: var(--free-bg); border-color: var(--free); color: var(--free); }
+.spot--occupied { background: var(--busy); color: #fff; }
+.spot--unknown  {
+    border-color: var(--unknown);
+    background: repeating-linear-gradient(45deg, #D4D4D0 0 6px, #fff 6px 12px);
+}
+
+.page {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px;
+    box-sizing: border-box;
+}

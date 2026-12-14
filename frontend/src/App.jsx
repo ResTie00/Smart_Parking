@@ -1,33 +1,14 @@
-import {useState, useEffect} from "react";
+import { Routes, Route } from 'react-router-dom';
+import LotsPage from './pages/LotsPage';
+import LotPage from './pages/LotPage';
 
 function App() {
-    const [lots, setLots] = useState([])
-
-    useEffect(() =>{
-        fetch('/api/v1/lots')
-            .then((response) => {
-                if (!response.ok) {
-                    throw new Error(`Error HTTP: ${response.status}`)
-                }
-                return response.json()
-            })
-            .then((data) => {
-                setLots(data);
-            })
-            .catch((error) => {
-                console.error('could not load lots', error);
-            });
-    }, []);
     return (
-        <div>
-            <h1>Список парковок</h1>
-            <ul>
-                {lots.map((lot) => (
-                    <li key={lot.id}>{lot.name}</li>
-                ))}
-            </ul>
-        </div>
-    )
+        <Routes>
+            <Route path="/" element={<LotsPage />} />
+            <Route path="/lots/:lotId" element={<LotPage />} />
+        </Routes>
+    );
 }
 
 export default App;
