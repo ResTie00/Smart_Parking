@@ -49,6 +49,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .header__text { min-width: 0; }
 .header__title { font-size: 20px; line-height: 1.25; font-weight: 700; overflow-wrap: anywhere; }
 
+.header__lot { font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+
+.spot-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.spot-title h1 { font-size: 32px; line-height: 1.2; font-weight: 700; }
+.spot-since { margin-top: 4px; font-size: 15px; color: var(--muted); }
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.chip__text { display: block; }
+.chip__text::first-letter { text-transform: uppercase; }
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.chip--free     { background: var(--card); color: var(--free-text); }
+.chip--occupied { background: var(--busy-bg); color: var(--busy-text); }
+.chip--unknown  { background: var(--surface-2); color: var(--muted); }
+
 .online { display: flex; align-items: center; gap: 8px; margin-top: 2px; font-size: 14px; color: var(--muted); }
 .online::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--unknown); }
 .online--on::before { background: var(--online); }
@@ -149,7 +170,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
     width: 100%;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border-radius: 16px;
+    border-radius: var(--radius);
     background: var(--surface);
     display: block;
 }
@@ -159,15 +180,41 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
     justify-content: center;
     color: var(--muted);
 }
+.camera { position: relative; border-radius: var(--radius); box-shadow: var(--shadow); }
+.camera__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: rgba(24, 25, 30, 0.82);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+.camera__badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--unknown); }
+.camera__badge--live::before { background: #2FD08A; }
+
+.info { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.info__icon { flex: none; display: flex; padding: 8px; border-radius: 50%; background: var(--free-bg); color: var(--free-text); }
+.info__source { margin-top: 4px; }
+.info a { color: var(--free-text); }
+
 .page { max-width: 480px; min-height: 100vh; min-height: 100dvh; margin: 0 auto; padding: 16px; box-sizing: border-box;
     display: flex; flex-direction: column; gap: 16px; }
 /* главная кнопка внизу экрана, как в макете */
 .page__action { position: sticky; bottom: 16px; margin-top: auto; }
 
-.notice { border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.notice { border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow); }
 .notice--going { background: var(--free-bg); color: var(--text); }
-.notice--taken { background: #FCEDE6; border: 2px solid var(--busy); }
+.notice--taken { background: var(--warn-bg); border: 1.5px solid var(--warn-border); }
 .notice--unknown { background: var(--surface); color: var(--muted); }
+.notice__head { display: flex; align-items: center; gap: 12px; }
+.notice__icon { flex: none; display: flex; padding: 9px; border-radius: 50%; background: var(--card); color: var(--warn); }
+.notice__text { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .notice__title { margin: 0; font-weight: 700; font-size: 18px; }
 
 .btn { gap: 8px; height: 52px; border-radius: 14px; border: 0; font: inherit; font-weight: 600; font-size: 16px;
@@ -178,7 +225,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 .btn--block { width: 100%; }
 .btn:disabled { background: var(--surface-2); color: var(--muted); box-shadow: none; cursor: not-allowed; }
 
-.notice + .frame, .btn + .frame { margin-top: 16px; }
 .notice--sticky {
     position: sticky;
     bottom: 16px;

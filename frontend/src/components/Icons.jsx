@@ -44,6 +44,24 @@ export function EyeOffIcon() {
     );
 }
 
+export function InfoIcon() {
+    return (
+        <Icon size={20}>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5M12 8v.01" />
+        </Icon>
+    );
+}
+
+export function WarningIcon() {
+    return (
+        <Icon size={22}>
+            <path d="M12 4 2.5 20h19z" />
+            <path d="M12 10v4M12 17v.01" />
+        </Icon>
+    );
+}
+
 // Машина сверху, как на макете. Цвет задаёт currentColor
 export function CarIcon() {
     return (

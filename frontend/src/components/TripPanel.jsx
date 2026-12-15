@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { findNearestFree } from '../reroute';
+import { WarningIcon } from './Icons';
 
 function TripPanel({ lotId, spot, spots }) {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -39,7 +40,10 @@ function TripPanel({ lotId, spot, spots }) {
         if (spot.status === 'OCCUPIED') {
             return (
                 <div className="notice notice--taken">
-                    <p className="notice__title">Место {spot.label} занято</p>
+                    <div className="notice__head">
+                        <span className="notice__icon"><WarningIcon /></span>
+                        <p className="notice__title">Место {spot.label} занято</p>
+                    </div>
                     {alt ? (
                         <Link className="btn btn--primary" to={`/lots/${lotId}/spots/${alt.id}`}>
                             Ближайшее свободное: {alt.label}
@@ -78,11 +82,16 @@ function TripPanel({ lotId, spot, spots }) {
         // Камера не знает, кто занял место, поэтому спрашиваем водителя
         return (
             <div className="notice notice--taken notice--sticky" role="alert">
-                <p className="notice__title">Место {spot.label} занято</p>
-                <span>
-                    Если это вы — отлично. Если нет —{' '}
-                    {alt ? `ближайшее свободное: ${alt.label}.` : 'свободных мест нет.'}
-                </span>
+                <div className="notice__head">
+                    <span className="notice__icon"><WarningIcon /></span>
+                    <div>
+                        <p className="notice__title">Место {spot.label} заняли</p>
+                        <p className="notice__text">
+                            Если это вы — отлично. Если нет —{' '}
+                            {alt ? `ближайшее свободное: ${alt.label}.` : 'свободных мест нет.'}
+                        </p>
+                    </div>
+                </div>
                 {alt && (
                     <Link
                         className="btn btn--primary"

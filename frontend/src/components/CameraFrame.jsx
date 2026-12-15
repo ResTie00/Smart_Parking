@@ -1,9 +1,10 @@
     import { useState, useEffect } from 'react';
     import { useNow } from '../hooks/useNow';
     import { formatAgo } from '../time';
+    import { isFrameFresh } from '../camera';
+    import { InfoIcon } from './Icons';
 
     const REFRESH_MS = 3000;
-    const STALE_MS = 30_000;
 
     function CameraFrame({ lotId }) {
         const [src, setSrc] = useState(null);
@@ -49,13 +50,33 @@
         if (failed) return <div className="frame frame--empty">Кадра пока нет</div>;
         if (!src) return <div className="frame frame--empty">Загрузка…</div>;
 
-        const isStale = now - new Date(capturedAt) > STALE_MS;
+        const isStale = !isFrameFresh(capturedAt, now);
 
         return (
             <>
-                <img className="frame" src={src} alt="Кадр с камеры" />
-                <p>{isStale ? 'Камера не на связи' : `Кадр ${formatAgo(capturedAt, now)}`}</p>
-                <p>Синим — свободно, оранжевым — занято, серым — не видно</p>
+                <div className="camera">
+                    <img className="frame" src={src} alt="Кадр с камеры" />
+                    <p className={`camera__badge ${isStale ? '' : 'camera__badge--live'}`}>
+                        {isStale ? 'Камера не на связи' : `Кадр ${formatAgo(capturedAt, now)}`}
+                    </p>
+                </div>
+                <div className="card info">
+                    <span className="info__icon"><InfoIcon /></span>
+                    <div>
+                        <p>Синим — свободно, оранжевым — занято, серым — не видно.</p>
+                        <p className="info__source">
+                            Источник кадра:{' '}
+                            <a href="https://web.inf.ufpr.br/vri/databases/parking-lot-database/" target="_blank" rel="noreferrer">
+                                датасет PKLot, UFPR
+                            </a>{' '}
+                            (
+                            <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">
+                                CC BY 4.0
+                            </a>
+                            )
+                        </p>
+                    </div>
+                </div>
             </>
         );
     }
