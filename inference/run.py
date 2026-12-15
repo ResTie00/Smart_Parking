@@ -151,7 +151,15 @@ def main():
     p.add_argument('--loop', action='store_true')
     p.add_argument('--confirm', default='',
                    help='кадров подряд для перехода в статус, например FREE=2,OCCUPIED=1,UNKNOWN=2')
+    p.add_argument('--start', type=float, default=0.0, help='с какой секунды видео начинать')
+    p.add_argument('--end', type=float, default=None,
+                   help='на какой секунде считать видео закончившимся (по умолчанию — конец файла)')
     args = p.parse_args()
+
+    if args.start < 0:
+        p.error(f'--start не может быть отрицательным: {args.start}')
+    if args.end is not None and args.end <= args.start:
+        p.error(f'--end ({args.end}) должен быть больше --start ({args.start})')
 
     confirm = parse_confirm(args.confirm) if args.confirm else dict(CONFIRM)
     history_len = max(confirm.values())
@@ -168,15 +176,21 @@ def main():
     last_frame_sent = 0.0
 
     cap = cv2.VideoCapture(args.video)
-    video_pos = 0.0  # секунда видео, которую читаем
+    video_pos = args.start  # секунда видео, которую читаем
 
     try:
         while True:
-            cap.set(cv2.CAP_PROP_POS_MSEC, video_pos * 1000)
-            ok, frame = cap.read()
+            ok = args.end is None or video_pos < args.end
+            if ok:
+                cap.set(cv2.CAP_PROP_POS_MSEC, video_pos * 1000)
+                ok, frame = cap.read()
             if not ok:
-                if args.loop and video_pos > 0:
-                    video_pos = 0.0
+                if video_pos == args.start:   # не прочитался даже первый кадр: повтор зациклился бы навсегда
+                    raise SystemExit(f'Нет кадра на {args.start} с: видео короче или не открылось ({args.video})')
+                if args.loop:
+                    # recent и current не сбрасываем, чтобы статусы не мигали на стыке
+                    video_pos = args.start
+                    print(f'[loop] возврат на {args.start:.1f} с')
                     continue
                 break
 
