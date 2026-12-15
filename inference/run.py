@@ -15,6 +15,14 @@ HISTORY = max(CONFIRM.values())
 FRAME_EVERY_S = 3
 FRAME_WIDTH = 640
 
+# цвета в BGR — те же, что во фронте (index.css)
+COLORS = {
+    'FREE':     (235, 111, 31),     # #1F6FEB
+    'OCCUPIED': (12, 65, 194),      # #C2410C
+    'UNKNOWN':  (134, 138, 138),    # #8A8A86
+    None:       (134, 138, 138),    # статус ещё не подтверждён
+}
+
 
 def now_iso():
     return datetime.now(timezone.utc).isoformat()
@@ -64,8 +72,38 @@ def send_event(api, lot_id, spot_id, status, confidence):
     try:
         resp = requests.post(url, json=payload, timeout=3)
         resp.raise_for_status()
+        return True
     except requests.RequestException as exc:
         print(f"[WARN] Failed to send event for spot {spot_id} ({status}): {exc}")
+        return False
+
+
+def draw_overlay(frame, spots, current):
+    """Копия кадра с контурами мест цветом статуса и подписями."""
+    out = frame.copy()  # исходный кадр не портим: по нему считает модель
+    h, w = out.shape[:2]
+
+    # send_frame потом уменьшит картинку, поэтому размеры зависят от ширины кадра
+    thickness = max(2, w // 400)
+    font = cv2.FONT_HERSHEY_SIMPLEX
+    font_scale = w / 1600
+    pad = thickness * 2
+
+    polygons = [(s, np.array(s['points'], dtype=np.int32)) for s in spots]
+    for s, pts in polygons:
+        cv2.polylines(out, [pts], True, COLORS[current[s['spotId']]], thickness, cv2.LINE_AA)
+
+    # подписи отдельным проходом, чтобы их не перечёркивали контуры соседних мест
+    for s, pts in polygons:
+        (tw, th), baseline = cv2.getTextSize(s['label'], font, font_scale, thickness)
+        box_w, box_h = tw + 2 * pad, th + baseline + 2 * pad
+        x, y = min(pts.tolist(), key=lambda pt: pt[0] + pt[1])  # верхняя левая точка
+        x = max(0, min(x, w - box_w))
+        y = max(0, min(y, h - box_h))
+        cv2.rectangle(out, (x, y), (x + box_w, y + box_h), COLORS[current[s['spotId']]], -1)
+        cv2.putText(out, s['label'], (x + pad, y + pad + th), font, font_scale,
+                    (255, 255, 255), thickness, cv2.LINE_AA)
+    return out
 
 
 def send_frame(api, lot_id, frame):
@@ -144,13 +182,13 @@ def main():
                         confidence = float(prob) if prob is not None else 0.0
 
                     prev_status = current[sid]
-                    current[sid] = raw
-                    send_event(args.api, args.lot_id, sid, raw, confidence)
-                    print(f"[{video_pos:.1f}s] spot {sid}: {prev_status} -> {raw} (conf={confidence:.2f})")
+                    if send_event(args.api, args.lot_id, sid, raw, confidence):
+                        current[sid] = raw
+                        print(f"[{video_pos:.1f}s] spot {sid}: {prev_status} -> {raw} (conf={confidence:.2f})")
 
             now_mono = time.monotonic()
             if now_mono - last_frame_sent >= FRAME_EVERY_S:
-                send_frame(args.api, args.lot_id, frame)
+                send_frame(args.api, args.lot_id, draw_overlay(frame, spots, current))
                 last_frame_sent = now_mono
 
             video_pos += args.video_step
