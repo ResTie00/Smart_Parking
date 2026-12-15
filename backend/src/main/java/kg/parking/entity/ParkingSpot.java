@@ -25,6 +25,8 @@ public class ParkingSpot {
     private SpotStatus status;
     private Double confidence;
     private Instant updatedAt;
+    @Column(name = "status_since")
+    private Instant statusSince;
     @Column(name = "pos_x")
     private Double posX;
 
@@ -40,6 +42,10 @@ public class ParkingSpot {
         this.updatedAt = ts;
         this.status = status;
 
-        return this.status != oldStatus;
+        boolean changed = this.status != oldStatus;
+        if (changed) {
+            this.statusSince = ts;
+        }
+        return changed;
     }
 }

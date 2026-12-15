@@ -4,13 +4,16 @@ import TripPanel from '../components/TripPanel';
 import { useLotSpots } from '../hooks/useLotSpots';
 import { useNow } from '../hooks/useNow';
 import { STATUS_TEXT } from '../status';
-import { formatAgo } from '../time';
+import { formatDuration } from '../time';
+
+const STATUS_SINCE = { FREE: 'Свободно уже', OCCUPIED: 'Занято уже', UNKNOWN: 'Не видно уже' };
 
 function SpotPage() {
     const { lotId, spotId } = useParams();
     const { spots, loading, error } = useLotSpots(lotId);
     const now = useNow();
     const spot = spots.find((s) => s.id === Number(spotId));
+    const since = formatDuration(spot?.statusSince, now);
 
     if (loading) return <p>Загрузка…</p>;
     if (error) return <p>Ошибка: {error}</p>;
@@ -22,7 +25,7 @@ function SpotPage() {
                 <>
                     <h1>Место {spot.label}</h1>
                     <p>Статус: {STATUS_TEXT[spot.status]}</p>
-                    <p>Обновлено {formatAgo(spot.updatedAt, now)}</p>
+                    {since && <p>{STATUS_SINCE[spot.status]} {since}</p>}
                     <TripPanel lotId={lotId} spot={spot} spots={spots} />
                     <CameraFrame lotId={lotId} />
                 </>

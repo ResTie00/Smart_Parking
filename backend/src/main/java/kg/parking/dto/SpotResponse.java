@@ -11,6 +11,7 @@ public record SpotResponse(
         SpotStatus status,
         Double confidence,
         Instant updatedAt,
+        Instant statusSince,
         Double posX,
         Double posY
 ) {
@@ -21,6 +22,7 @@ public record SpotResponse(
                 spot.getStatus(),
                 spot.getConfidence(),
                 spot.getUpdatedAt(),
+                spot.getStatusSince(),
                 spot.getPosX(),
                 spot.getPosY()
         );
