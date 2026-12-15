@@ -39,6 +39,24 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text);
     background: repeating-linear-gradient(45deg, #D4D4D0 0 6px, #fff 6px 12px);
 }
 
+.lotmap {
+    position: relative;
+    width: 100%;
+    background: var(--surface);
+    border-radius: 16px;
+}
+.lotmap .spot {
+    position: absolute;   /* место и ширину плитки считает lotLayout.js */
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 6px;
+    transform: translate(-50%, -50%);
+    justify-content: center;
+}
+.lotmap .spot__status { display: none; }
+.lotmap .spot__label { font-size: 11px; }
+
 .frame {
     width: 100%;
     aspect-ratio: 16 / 9;

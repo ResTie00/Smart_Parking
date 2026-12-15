@@ -55,6 +55,7 @@
             <>
                 <img className="frame" src={src} alt="Кадр с камеры" />
                 <p>{isStale ? 'Камера не на связи' : `Кадр ${formatAgo(capturedAt, now)}`}</p>
+                <p>Синим — свободно, оранжевым — занято, серым — не видно</p>
             </>
         );
     }
