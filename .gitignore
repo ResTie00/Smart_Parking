@@ -9,3 +9,5 @@ data/
 *.mp4
 *.mov
 *.jpg
+design/
+logs/
