@@ -1,18 +1,16 @@
 import { useParams, Link } from 'react-router-dom';
 import { useLotSpots } from '../hooks/useLotSpots';
+import { STATUS_TEXT } from '../status';
 
-const STATUS_TEXT = {
-    FREE: 'свободно',
-    OCCUPIED: 'занято',
-    UNKNOWN: 'не видно',
-};
-
-function SpotTile({ spot }) {
+function SpotTile({ lotId, spot }) {
     return (
-        <div className={`spot spot--${spot.status.toLowerCase()}`}>
+        <Link
+            to={`/lots/${lotId}/spots/${spot.id}`}
+            className={`spot spot--${spot.status.toLowerCase()}`}
+        >
             <span className="spot__label">{spot.label}</span>
             <span className="spot__status">{STATUS_TEXT[spot.status]}</span>
-        </div>
+        </Link>
     );
 }
 
@@ -29,7 +27,7 @@ function LotPage() {
             <h1>Парковка №{lotId}</h1>
             <div className="spots">
                 {spots.map((spot) => (
-                    <SpotTile key={spot.id} spot={spot} />
+                    <SpotTile key={spot.id} lotId={lotId} spot={spot} />
                 ))}
             </div>
         </div>
