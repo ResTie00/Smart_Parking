@@ -25,6 +25,11 @@ public class ParkingSpot {
     private SpotStatus status;
     private Double confidence;
     private Instant updatedAt;
+    @Column(name = "pos_x")
+    private Double posX;
+
+    @Column(name = "pos_y")
+    private Double posY;
 
     public boolean applyEvent(SpotStatus status, Double confidence, Instant ts) {
         if (updatedAt != null && !ts.isAfter(updatedAt)) {

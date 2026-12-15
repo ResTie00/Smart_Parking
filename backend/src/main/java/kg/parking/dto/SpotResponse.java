@@ -10,7 +10,9 @@ public record SpotResponse(
         String label,
         SpotStatus status,
         Double confidence,
-        Instant updatedAt
+        Instant updatedAt,
+        Double posX,
+        Double posY
 ) {
     public static SpotResponse from(ParkingSpot spot) {
         return new SpotResponse(
@@ -18,7 +20,9 @@ public record SpotResponse(
                 spot.getLabel(),
                 spot.getStatus(),
                 spot.getConfidence(),
-                spot.getUpdatedAt()
+                spot.getUpdatedAt(),
+                spot.getPosX(),
+                spot.getPosY()
         );
     }
 }

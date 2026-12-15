@@ -26,6 +26,6 @@ public class LotService {
     @Transactional(readOnly = true)
     public List<SpotResponse> findSpots(Long lotId){
         if (!parkingLotRepository.existsById(lotId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        return parkingSpotRepository.findAllByLotIdOrderByLabel(lotId).stream().map(SpotResponse::from).toList();
+        return parkingSpotRepository.findAllByLotIdOrderById(lotId).stream().map(SpotResponse::from).toList();
     }
 }
