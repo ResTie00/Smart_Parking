@@ -59,3 +59,27 @@ body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--text);
     padding: 16px;
     box-sizing: border-box;
 }
+
+.notice { border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.notice--going { background: var(--free-bg); color: var(--text); }
+.notice--taken { background: #FCEDE6; border: 2px solid var(--busy); }
+.notice--unknown { background: var(--surface); color: var(--muted); }
+.notice__title { margin: 0; font-weight: 700; font-size: 18px; }
+
+.btn { height: 52px; border-radius: 14px; border: 0; font: inherit; font-weight: 600; font-size: 16px;
+       display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.btn--primary { background: var(--text); color: #fff; }
+.btn--secondary { background: var(--surface); color: var(--text); }
+.btn--block { width: 100%; }
+
+.notice + .frame, .btn + .frame { margin-top: 16px; }
+.notice--sticky {
+    position: sticky;
+    bottom: 16px;
+}
+.btn--link {
+    background: none;
+    color: var(--muted);
+    height: 44px;
+    text-decoration: underline;
+}
