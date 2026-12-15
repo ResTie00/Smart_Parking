@@ -2,6 +2,7 @@ package kg.parking.service;
 
 import kg.parking.dto.LotResponse;
 import kg.parking.dto.SpotResponse;
+import kg.parking.entity.SpotStatus;
 import kg.parking.repository.ParkingLotRepository;
 import kg.parking.repository.ParkingSpotRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,13 @@ public class LotService {
 
     @Transactional(readOnly = true)
     public List<LotResponse> findAll(){
-        return parkingLotRepository.findAll().stream().map(LotResponse::from).toList();
+        return parkingLotRepository.findAll().stream()
+                .map(lot -> LotResponse.from(
+                        lot,
+                        parkingSpotRepository.countByLotId(lot.getId()),
+                        parkingSpotRepository.countByLotIdAndStatus(lot.getId(), SpotStatus.FREE)
+                ))
+                .toList();
     }
 
     @Transactional(readOnly = true)
