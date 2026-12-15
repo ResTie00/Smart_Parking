@@ -10,8 +10,7 @@ import requests
 from crop import crop_spot
 
 UNSURE = (0.25, 0.75)                                 # вероятности в этом диапазоне → UNKNOWN
-CONFIRM = {'FREE': 5, 'OCCUPIED': 3, 'UNKNOWN': 3}    # сколько кадров подряд нужно, чтобы перейти в статус
-HISTORY = max(CONFIRM.values())
+CONFIRM = {'FREE': 5, 'OCCUPIED': 3, 'UNKNOWN': 3}    # сколько кадров подряд нужно, чтобы перейти в статус (меняется через --confirm)
 FRAME_EVERY_S = 3
 FRAME_WIDTH = 640
 
@@ -35,6 +34,18 @@ def classify(p):
     if p > UNSURE[1]:
         return 'OCCUPIED'
     return 'FREE'
+
+
+def parse_confirm(text):
+    """'FREE=2,OCCUPIED=1,UNKNOWN=2' → {'FREE': 2, 'OCCUPIED': 1, 'UNKNOWN': 2}"""
+    result = dict(CONFIRM)                    # начинаем со значений по умолчанию
+    for pair in text.split(','):
+        key, value = pair.split('=')
+        key = key.strip().upper()
+        if key not in CONFIRM:
+            raise ValueError(f'неизвестный статус в --confirm: {key}')
+        result[key] = max(1, int(value))      # меньше 1 кадра не бывает
+    return result
 
 
 def predict(sess, input_name, frame, spots):
@@ -138,7 +149,13 @@ def main():
     p.add_argument('--interval', type=float, default=1.0, help='реальных секунд между кадрами')
     p.add_argument('--video-step', type=float, default=1.0, help='секунд видео между кадрами')
     p.add_argument('--loop', action='store_true')
+    p.add_argument('--confirm', default='',
+                   help='кадров подряд для перехода в статус, например FREE=2,OCCUPIED=1,UNKNOWN=2')
     args = p.parse_args()
+
+    confirm = parse_confirm(args.confirm) if args.confirm else dict(CONFIRM)
+    history_len = max(confirm.values())
+    print(f'Подтверждение статусов: {confirm}')
 
     with open(args.spots, encoding='utf-8') as f:
         spots = json.load(f)
@@ -146,7 +163,7 @@ def main():
     sess = ort.InferenceSession(args.model, providers=['CPUExecutionProvider'])
     input_name = sess.get_inputs()[0].name
 
-    recent = {s['spotId']: deque(maxlen=HISTORY) for s in spots}
+    recent = {s['spotId']: deque(maxlen=history_len) for s in spots}
     current = {s['spotId']: None for s in spots}
     last_frame_sent = 0.0
 
@@ -171,7 +188,7 @@ def main():
                 raw = classify(prob)
                 recent[sid].append(raw)
 
-                need = CONFIRM[raw]
+                need = confirm[raw]
                 tail = list(recent[sid])[-need:]
                 if len(tail) == need and all(x == raw for x in tail) and raw != current[sid]:
                     if raw == 'OCCUPIED':
