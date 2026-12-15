@@ -130,6 +130,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
 
 .lotmap {
     position: relative;
+    isolation: isolate;
     width: 100%;
     background: var(--surface);
     border-radius: var(--radius-sm);
@@ -141,9 +142,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outli
     padding: 0;
     border-width: 1.5px;
     border-radius: 6px;
-    transform: translate(-50%, -50%);
     justify-content: center;
 }
+/* Зона нажатия около 44px при плитке 26px. z-index: -1 кладёт её под все плитки:
+   нажатие на видимую плитку всегда достаётся ей, а не зоне соседа.
+   Поэтому у плитки не должно быть transform: он запер бы зону внутри неё */
+.lotmap .spot::after { content: ''; position: absolute; inset: -10.5px; z-index: -1; }
 .lotmap .spot__status, .lotmap .spot__icon { display: none; }
 .lotmap .spot__label { font-size: 12px; }
 

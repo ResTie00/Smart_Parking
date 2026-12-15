@@ -87,6 +87,9 @@ function LotPage() {
                                     left: `${layout.positions[i].left}%`,
                                     top: `${layout.positions[i].top}%`,
                                     width: `${layout.tileWidth}%`,
+                                    // left и top — центр плитки; она квадратная, а % в margin считаются от ширины схемы
+                                    marginLeft: `${-layout.tileWidth / 2}%`,
+                                    marginTop: `${-layout.tileWidth / 2}%`,
                                 }}
                             />
                         ))}
