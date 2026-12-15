@@ -6,6 +6,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: validate
+    open-in-view: false
 server:
   tomcat:
     max-swallow-size: 2MB
