@@ -1,31 +1,62 @@
-import { useState, useEffect } from 'react';
+    import { useState, useEffect } from 'react';
+    import { useNow } from '../hooks/useNow';
+    import { formatAgo } from '../time';
 
-const REFRESH_MS = 3000;
+    const REFRESH_MS = 3000;
+    const STALE_MS = 30_000;
 
-function CameraFrame({ lotId }) {
-    const [tick, setTick] = useState(() => Date.now());
-    const [failed, setFailed] = useState(false);
+    function CameraFrame({ lotId }) {
+        const [src, setSrc] = useState(null);
+        const [capturedAt, setCapturedAt] = useState(null);
+        const [failed, setFailed] = useState(false);
+        const now = useNow();
 
-    useEffect(() => {
-        const id = setInterval(() => setTick(Date.now()), REFRESH_MS);
+        useEffect(() => {
+            let ignore = false;
 
-        return () => clearInterval(id);
-    }, []);
+            async function loadFrame() {
+                try {
+                    const res = await fetch(`/api/v1/lots/${lotId}/frame`, { cache: 'no-store' });
+                    if (!res.ok) throw new Error(`Ошибка HTTP: ${res.status}`);
 
-    return (
-        <>
-            {/* img остаётся в DOM и при ошибке, иначе onLoad не сработает, когда кадр появится */}
-            <img
-                className="frame"
-                style={{ display: failed ? 'none' : 'block' }}
-                src={`/api/v1/lots/${lotId}/frame?t=${tick}`}
-                alt="Кадр с камеры"
-                onError={() => setFailed(true)}
-                onLoad={() => setFailed(false)}
-            />
-            {failed && <div className="frame frame--empty">Кадра пока нет</div>}
-        </>
-    );
-}
+                    const blob = await res.blob();
+                    if (ignore) return;
 
-export default CameraFrame;
+                    setSrc(URL.createObjectURL(blob));
+                    setCapturedAt(res.headers.get('X-Frame-Timestamp'));
+                    setFailed(false);
+                } catch {
+                    if (!ignore) setFailed(true);
+                }
+            }
+
+            loadFrame();
+            const id = setInterval(loadFrame, REFRESH_MS);
+
+            return () => {
+                ignore = true;
+                clearInterval(id);
+            };
+        }, [lotId]);
+
+        // Очистка получает старый src и освобождает память предыдущего кадра
+        useEffect(() => {
+            return () => {
+                if (src) URL.revokeObjectURL(src);
+            };
+        }, [src]);
+
+        if (failed) return <div className="frame frame--empty">Кадра пока нет</div>;
+        if (!src) return <div className="frame frame--empty">Загрузка…</div>;
+
+        const isStale = now - new Date(capturedAt) > STALE_MS;
+
+        return (
+            <>
+                <img className="frame" src={src} alt="Кадр с камеры" />
+                <p>{isStale ? 'Камера не на связи' : `Кадр ${formatAgo(capturedAt, now)}`}</p>
+            </>
+        );
+    }
+
+    export default CameraFrame;
