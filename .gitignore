@@ -11,3 +11,4 @@ data/
 *.jpg
 design/
 logs/
+backend/src/main/resources/static/
