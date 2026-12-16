@@ -1,0 +1,12 @@
+**/node_modules
+**/target
+**/dist
+**/.venv
+**/__pycache__
+logs
+.git
+.idea
+design
+backend/src/main/resources/static
+*.mp4
+*.mov
