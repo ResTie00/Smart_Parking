@@ -43,7 +43,7 @@ echo "1/4 Postgres"
 (cd "$ROOT/backend" && docker compose up -d >/dev/null)
 
 echo "2/4 Бэк (лог: logs/backend.log)"
-(cd "$ROOT/backend" && mvn -q spring-boot:run >"$LOGS/backend.log" 2>&1) &
+(cd "$ROOT/backend" && mvn -q spring-boot:run -Dspring-boot.run.profiles=demo >"$LOGS/backend.log" 2>&1) &
 
 for i in $(seq 1 90); do
   if curl -sf localhost:8080/api/v1/lots >/dev/null; then
