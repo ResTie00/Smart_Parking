@@ -12,3 +12,4 @@ data/
 design/
 logs/
 backend/src/main/resources/static/
+!backend/src/main/resources/replay/**/*.jpg
