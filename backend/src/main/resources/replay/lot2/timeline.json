@@ -16,17 +16,17 @@
   {
    "spotId": 103,
    "status": "OCCUPIED",
-   "confidence": 0.9999
+   "confidence": 1.0
   },
   {
    "spotId": 104,
    "status": "OCCUPIED",
-   "confidence": 0.9995
+   "confidence": 0.9994
   },
   {
    "spotId": 105,
    "status": "OCCUPIED",
-   "confidence": 0.9981
+   "confidence": 0.9956
   },
   {
    "spotId": 106,
@@ -66,7 +66,7 @@
   {
    "spotId": 113,
    "status": "OCCUPIED",
-   "confidence": 0.9986
+   "confidence": 0.9906
   },
   {
    "spotId": 114,
@@ -91,7 +91,7 @@
   {
    "spotId": 118,
    "status": "OCCUPIED",
-   "confidence": 0.9955
+   "confidence": 0.9988
   },
   {
    "spotId": 119,
@@ -115,18 +115,18 @@
   },
   {
    "spotId": 123,
-   "status": "FREE",
-   "confidence": 0.947
+   "status": "OCCUPIED",
+   "confidence": 0.9997
   },
   {
    "spotId": 124,
    "status": "OCCUPIED",
-   "confidence": 0.9954
+   "confidence": 0.9953
   },
   {
    "spotId": 125,
    "status": "OCCUPIED",
-   "confidence": 0.9942
+   "confidence": 0.9999
   },
   {
    "spotId": 126,
@@ -150,12 +150,7 @@
     {
      "spotId": 120,
      "status": "OCCUPIED",
-     "confidence": 0.9983
-    },
-    {
-     "spotId": 123,
-     "status": "OCCUPIED",
-     "confidence": 0.9993
+     "confidence": 0.9965
     }
    ],
    "frame": "frames/0000.jpg"
@@ -163,485 +158,6 @@
   {
    "events": [],
    "frame": "frames/0001.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0002.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0003.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0004.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0005.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0006.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0007.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0008.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0009.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0010.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0011.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0012.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0013.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0014.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0015.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0016.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0017.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0018.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 111,
-     "status": "FREE",
-     "confidence": 0.9795
-    }
-   ],
-   "frame": "frames/0019.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 107,
-     "status": "FREE",
-     "confidence": 0.9194
-    }
-   ],
-   "frame": "frames/0020.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0021.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 109,
-     "status": "FREE",
-     "confidence": 0.8963
-    }
-   ],
-   "frame": "frames/0022.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0023.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 107,
-     "status": "OCCUPIED",
-     "confidence": 0.9999
-    },
-    {
-     "spotId": 109,
-     "status": "OCCUPIED",
-     "confidence": 0.9925
-    }
-   ],
-   "frame": "frames/0024.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0025.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 107,
-     "status": "FREE",
-     "confidence": 0.8729
-    },
-    {
-     "spotId": 111,
-     "status": "OCCUPIED",
-     "confidence": 0.9994
-    }
-   ],
-   "frame": "frames/0026.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0027.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 107,
-     "status": "OCCUPIED",
-     "confidence": 0.9999
-    }
-   ],
-   "frame": "frames/0028.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0029.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 113,
-     "status": "FREE",
-     "confidence": 0.8264
-    },
-    {
-     "spotId": 120,
-     "status": "FREE",
-     "confidence": 0.9918
-    }
-   ],
-   "frame": "frames/0030.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0031.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0032.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0033.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 113,
-     "status": "OCCUPIED",
-     "confidence": 0.9986
-    },
-    {
-     "spotId": 120,
-     "status": "OCCUPIED",
-     "confidence": 0.9983
-    }
-   ],
-   "frame": "frames/0034.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 116,
-     "status": "UNKNOWN",
-     "confidence": 0.2903
-    }
-   ],
-   "frame": "frames/0035.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0036.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0037.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 116,
-     "status": "OCCUPIED",
-     "confidence": 0.9994
-    }
-   ],
-   "frame": "frames/0038.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0039.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0040.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0041.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0042.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0043.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0044.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0045.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0046.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0047.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0048.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0049.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0050.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0051.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 118,
-     "status": "FREE",
-     "confidence": 0.8267
-    }
-   ],
-   "frame": "frames/0052.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 118,
-     "status": "OCCUPIED",
-     "confidence": 0.9955
-    }
-   ],
-   "frame": "frames/0053.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0054.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0055.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0056.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0057.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0058.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0059.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0060.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0061.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0062.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0063.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0064.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0065.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0066.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0067.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0068.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0069.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 122,
-     "status": "FREE",
-     "confidence": 0.9768
-    }
-   ],
-   "frame": "frames/0070.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0071.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 122,
-     "status": "OCCUPIED",
-     "confidence": 0.9824
-    }
-   ],
-   "frame": "frames/0072.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0073.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0074.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 122,
-     "status": "FREE",
-     "confidence": 0.993
-    }
-   ],
-   "frame": "frames/0075.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 116,
-     "status": "FREE",
-     "confidence": 0.9348
-    },
-    {
-     "spotId": 124,
-     "status": "FREE",
-     "confidence": 0.9887
-    }
-   ],
-   "frame": "frames/0076.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 122,
-     "status": "OCCUPIED",
-     "confidence": 0.9906
-    }
-   ],
-   "frame": "frames/0077.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 116,
-     "status": "OCCUPIED",
-     "confidence": 0.998
-    }
-   ],
-   "frame": "frames/0078.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 124,
-     "status": "OCCUPIED",
-     "confidence": 0.9954
-    }
-   ],
-   "frame": "frames/0079.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 111,
-     "status": "UNKNOWN",
-     "confidence": 0.5489
-    }
-   ],
-   "frame": "frames/0080.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0081.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 111,
-     "status": "OCCUPIED",
-     "confidence": 0.8043
-    }
-   ],
-   "frame": "frames/0082.jpg"
-  },
-  {
-   "events": [],
-   "frame": "frames/0083.jpg"
   },
   {
    "events": [
@@ -656,11 +172,11 @@
      "confidence": 0.8965
     }
    ],
-   "frame": "frames/0084.jpg"
+   "frame": "frames/0002.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0085.jpg"
+   "frame": "frames/0003.jpg"
   },
   {
    "events": [
@@ -670,11 +186,11 @@
      "confidence": 0.9288
     }
    ],
-   "frame": "frames/0086.jpg"
+   "frame": "frames/0004.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0087.jpg"
+   "frame": "frames/0005.jpg"
   },
   {
    "events": [
@@ -684,11 +200,11 @@
      "confidence": 0.9744
     }
    ],
-   "frame": "frames/0088.jpg"
+   "frame": "frames/0006.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0089.jpg"
+   "frame": "frames/0007.jpg"
   },
   {
    "events": [
@@ -698,7 +214,7 @@
      "confidence": 0.9976
     }
    ],
-   "frame": "frames/0090.jpg"
+   "frame": "frames/0008.jpg"
   },
   {
    "events": [
@@ -713,7 +229,7 @@
      "confidence": 0.9888
     }
    ],
-   "frame": "frames/0091.jpg"
+   "frame": "frames/0009.jpg"
   },
   {
    "events": [
@@ -733,7 +249,7 @@
      "confidence": 0.9534
     }
    ],
-   "frame": "frames/0092.jpg"
+   "frame": "frames/0010.jpg"
   },
   {
    "events": [
@@ -753,11 +269,11 @@
      "confidence": 0.8165
     }
    ],
-   "frame": "frames/0093.jpg"
+   "frame": "frames/0011.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0094.jpg"
+   "frame": "frames/0012.jpg"
   },
   {
    "events": [
@@ -777,7 +293,7 @@
      "confidence": 0.9995
     }
    ],
-   "frame": "frames/0095.jpg"
+   "frame": "frames/0013.jpg"
   },
   {
    "events": [
@@ -792,7 +308,7 @@
      "confidence": 0.9417
     }
    ],
-   "frame": "frames/0096.jpg"
+   "frame": "frames/0014.jpg"
   },
   {
    "events": [
@@ -812,7 +328,7 @@
      "confidence": 0.9988
     }
    ],
-   "frame": "frames/0097.jpg"
+   "frame": "frames/0015.jpg"
   },
   {
    "events": [
@@ -827,7 +343,7 @@
      "confidence": 1.0
     }
    ],
-   "frame": "frames/0098.jpg"
+   "frame": "frames/0016.jpg"
   },
   {
    "events": [
@@ -852,11 +368,11 @@
      "confidence": 0.9632
     }
    ],
-   "frame": "frames/0099.jpg"
+   "frame": "frames/0017.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0100.jpg"
+   "frame": "frames/0018.jpg"
   },
   {
    "events": [
@@ -866,11 +382,11 @@
      "confidence": 0.9201
     }
    ],
-   "frame": "frames/0101.jpg"
+   "frame": "frames/0019.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0102.jpg"
+   "frame": "frames/0020.jpg"
   },
   {
    "events": [
@@ -905,7 +421,7 @@
      "confidence": 0.8016
     }
    ],
-   "frame": "frames/0103.jpg"
+   "frame": "frames/0021.jpg"
   },
   {
    "events": [
@@ -915,11 +431,11 @@
      "confidence": 0.9965
     }
    ],
-   "frame": "frames/0104.jpg"
+   "frame": "frames/0022.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0105.jpg"
+   "frame": "frames/0023.jpg"
   },
   {
    "events": [
@@ -934,7 +450,7 @@
      "confidence": 0.9914
     }
    ],
-   "frame": "frames/0106.jpg"
+   "frame": "frames/0024.jpg"
   },
   {
    "events": [
@@ -949,7 +465,7 @@
      "confidence": 1.0
     }
    ],
-   "frame": "frames/0107.jpg"
+   "frame": "frames/0025.jpg"
   },
   {
    "events": [
@@ -959,11 +475,11 @@
      "confidence": 0.5118
     }
    ],
-   "frame": "frames/0108.jpg"
+   "frame": "frames/0026.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0109.jpg"
+   "frame": "frames/0027.jpg"
   },
   {
    "events": [
@@ -973,11 +489,11 @@
      "confidence": 0.8313
     }
    ],
-   "frame": "frames/0110.jpg"
+   "frame": "frames/0028.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0111.jpg"
+   "frame": "frames/0029.jpg"
   },
   {
    "events": [
@@ -987,7 +503,7 @@
      "confidence": 0.9993
     }
    ],
-   "frame": "frames/0112.jpg"
+   "frame": "frames/0030.jpg"
   },
   {
    "events": [
@@ -997,23 +513,23 @@
      "confidence": 0.9936
     }
    ],
-   "frame": "frames/0113.jpg"
+   "frame": "frames/0031.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0114.jpg"
+   "frame": "frames/0032.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0115.jpg"
+   "frame": "frames/0033.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0116.jpg"
+   "frame": "frames/0034.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0117.jpg"
+   "frame": "frames/0035.jpg"
   },
   {
    "events": [
@@ -1023,11 +539,11 @@
      "confidence": 0.6784
     }
    ],
-   "frame": "frames/0118.jpg"
+   "frame": "frames/0036.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0119.jpg"
+   "frame": "frames/0037.jpg"
   },
   {
    "events": [
@@ -1037,7 +553,7 @@
      "confidence": 0.8475
     }
    ],
-   "frame": "frames/0120.jpg"
+   "frame": "frames/0038.jpg"
   },
   {
    "events": [
@@ -1047,7 +563,7 @@
      "confidence": 0.9018
     }
    ],
-   "frame": "frames/0121.jpg"
+   "frame": "frames/0039.jpg"
   },
   {
    "events": [
@@ -1062,7 +578,7 @@
      "confidence": 0.5292
     }
    ],
-   "frame": "frames/0122.jpg"
+   "frame": "frames/0040.jpg"
   },
   {
    "events": [
@@ -1072,11 +588,11 @@
      "confidence": 0.9968
     }
    ],
-   "frame": "frames/0123.jpg"
+   "frame": "frames/0041.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0124.jpg"
+   "frame": "frames/0042.jpg"
   },
   {
    "events": [
@@ -1086,11 +602,11 @@
      "confidence": 0.8563
     }
    ],
-   "frame": "frames/0125.jpg"
+   "frame": "frames/0043.jpg"
   },
   {
    "events": [],
-   "frame": "frames/0126.jpg"
+   "frame": "frames/0044.jpg"
   },
   {
    "events": [
@@ -1105,17 +621,7 @@
      "confidence": 0.9974
     }
    ],
-   "frame": "frames/0127.jpg"
-  },
-  {
-   "events": [
-    {
-     "spotId": 123,
-     "status": "FREE",
-     "confidence": 0.947
-    }
-   ],
-   "frame": "frames/0128.jpg"
+   "frame": "frames/0045.jpg"
   }
  ]
 }
