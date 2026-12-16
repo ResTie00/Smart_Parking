@@ -1,5 +1,17 @@
 # Smart_Parking
 
+## Быстрый запуск
+
+Нужен только Docker.
+
+```bash
+git clone https://github.com/ResTie00/Smart_Parking.git
+cd Smart_Parking
+docker compose up --build
+```
+
+Откройте http://localhost:8080. В этом режиме вместо живой камеры проигрывается запись
+с результатами нашей модели на открытом датасете PKLot.
 
 ## Источник демо-данных
 
